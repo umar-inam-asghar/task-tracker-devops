@@ -1,8 +1,15 @@
+import pytest
 from fastapi.testclient import TestClient
 
+from app.db import init_db
 from app.main import app
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def setup_db():
+    init_db()
 
 
 def test_health():
