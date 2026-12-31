@@ -1,14 +1,14 @@
 import time
-from fastapi import FastAPI, HTTPException, Depends, status, Request
-from pydantic import BaseModel
-from typing import Optional
-from sqlalchemy.orm import Session
-from prometheus_client import Counter, Histogram, make_asgi_app
+
 import structlog
+from fastapi import Depends, FastAPI, HTTPException, Request, status
+from prometheus_client import Counter, Histogram, make_asgi_app
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
 
 from app.db import get_db, init_db
-from app.models import Task
 from app.logging_config import setup_logging
+from app.models import Task
 
 setup_logging()
 log = structlog.get_logger()
@@ -70,17 +70,17 @@ def on_startup():
 
 class TaskCreate(BaseModel):
     title: str
-    description: Optional[str] = None
+    description: str | None = None
 
 class TaskUpdate(BaseModel):
-    title: Optional[str] = None
-    description: Optional[str] = None
-    completed: Optional[bool] = None
+    title: str | None = None
+    description: str | None = None
+    completed: bool | None = None
 
 class TaskResponse(BaseModel):
     id: int
     title: str
-    description: Optional[str]
+    description: str | None
     completed: bool
 
     model_config = {"from_attributes": True}
